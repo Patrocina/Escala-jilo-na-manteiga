@@ -39,6 +39,7 @@ main{padding-block:18px 48px;max-width:1300px;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 select,input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
 input[type=search]{flex:1 1 200px}
+[hidden]{display:none!important}
 button{font:600 15px Inter,sans-serif;cursor:pointer;border-radius:12px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
 button.ghost{background:none;border-color:transparent}
@@ -111,7 +112,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <header class="band">
   <div class="top">
     <div class="brand"><img src="logo.png" alt="Jiló na Manteiga · Restaurante e Pizzaria" width="700" height="277"><div><h1><span class="y">Escala</span> <span class="o">5x2</span></h1><p>Folgas da equipe · calendário · relatórios</p></div></div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="status" id="status">Carregando dados…</span><button id="login" class="sm" style="background:#ffc20e;border-color:#ffc20e;color:#111">Entrar</button></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="status" id="status">Carregando dados…</span><button id="login" class="sm" hidden style="background:#ffc20e;border-color:#ffc20e;color:#111">Entrar</button></div>
   </div>
   <nav id="nav">
     <a href="#calendario" data-v="calendario">Calendário</a>
@@ -370,7 +371,7 @@ function render(){
   $('main').innerHTML=seedBox+views[v]();keep();
   if(aid&&$(aid)&&$(aid).tagName==='INPUT'){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
 }
-let loadedOnce=false,pending=false;
+let loadedOnce=false,pending=false,admDevice=false;
 const later=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;
   const a=document.activeElement;if(a&&a.closest&&a.closest('.emp,.grp')&&a.tagName==='INPUT')return; render()})};
 // eventos
@@ -444,10 +445,13 @@ async function importSeed(){
   const timer=setTimeout(()=>{if(!got.f){$('status').textContent='Os dados ainda não chegaram. Verifique a conexão.'}},10000);
   loadedOnce=true;
   if(!window.firebase||!CFG.apiKey){clearTimeout(timer);$('status').textContent='Configuração do Firebase pendente';$('main').innerHTML='<p class="empty">O aplicativo ainda não foi ligado ao Firebase. Preencha o arquivo firebase-config.js.</p>';return}
+  // O botão Entrar só aparece no aparelho da administradora: abra uma vez o link com ?adm e ele fica lembrado.
+  try{if(new URLSearchParams(location.search).has('adm'))localStorage.setItem('jiloAdm','1');admDevice=localStorage.getItem('jiloAdm')==='1'}catch(e){admDevice=/[?&]adm\b/.test(location.search)}
   firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();
   auth.onAuthStateChanged(u=>{
     isAdm=!!u&&(!ADMIN||String(u.email).toLowerCase()===ADMIN);canWrite=isAdm;
     $('login').textContent=u?'Sair':'Entrar';
+    $('login').hidden=!(u||admDevice);
     $('status').textContent=isAdm?'Administradora: Patrocina de Azevedo':u?'Usuário sem permissão de edição':'Modo consulta';
     if(unAus){unAus();unAus=null}for(const k of Object.keys(A))delete A[k];
     if(isAdm)unAus=db.collection('aus').onSnapshot(s=>{for(const k of Object.keys(A))delete A[k];s.docs.forEach(d=>A[d.id]={id:d.id,...d.data()});later()},()=>{});
