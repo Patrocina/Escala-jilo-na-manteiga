@@ -366,7 +366,8 @@ function render(){
   document.querySelectorAll('#nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!got.f){$('main').innerHTML=`<p class="empty">${db===null&&loadedOnce?'Não foi possível abrir os dados da escala.':'Carregando a escala…'}</p>`;return}
   const a=document.activeElement,aid=a&&a.id,pos=a&&a.selectionStart;
-  $('main').innerHTML=views[v]();keep();
+  const seedBox=(!Object.keys(F).length&&isAdm&&v!=='equipe')?`<div class="box"><h3>Nenhum funcionário cadastrado</h3><p>Importe a equipe e os revezamentos que já montamos.</p><button class="pri" id="seed">Importar equipe inicial</button></div>`:'';
+  $('main').innerHTML=seedBox+views[v]();keep();
   if(aid&&$(aid)&&$(aid).tagName==='INPUT'){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
 }
 let loadedOnce=false,pending=false;
