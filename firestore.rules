@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAdmin() {
-      return request.auth != null && request.auth.token.email == 'EMAIL_DA_ADMINISTRADORA';
+      return request.auth != null && request.auth.token.email == 'patrocinalua@gmail.com';
     }
     // Equipe, trocas e revezamentos: qualquer pessoa com o link vê; só a administradora altera.
     match /func/{id} { allow read: if true; allow write: if isAdmin(); }
