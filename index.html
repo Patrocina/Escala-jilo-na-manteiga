@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escala 5x2 Jiló na Manteiga</title>
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escala Jiló">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f4,#140a0d);--card:light-dark(#ffffff,#1e1015);--ink:light-dark(#1c1114,#f6ecee);--mut:light-dark(#6d5a5f,#bfa9ae);
+--wine:#d9480f;--wine2:light-dark(#fff1e0,#2e1a08);--sun:#f2a900;--sunbg:light-dark(#fff2c9,#3a2b05);--sunink:light-dark(#6b4a00,#ffd76a);
+--off:light-dark(#fde0e3,#4a1820);--offink:light-dark(#a01d31,#ffb3bd);--line:light-dark(#eadcdf,#3a2228);
+--hol:light-dark(#e2f0e7,#13301f);--holink:light-dark(#1f6b3c,#9fe0b5);--blue:light-dark(#dde9fb,#14243d);--ab:light-dark(#ece4ff,#261a40);--abink:light-dark(#5b3cc4,#c9b8ff);--blueink:light-dark(#1f4f9a,#a9c8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:#111;color:#fff;padding-top:18px;border-bottom:6px solid #ffc20e}
+header h1 .y{color:#ffc20e}header h1 .o{color:#ff7a00}
+.brand{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap}.brand img{height:clamp(56px,9vw,84px);width:auto;display:block}.brand>div{border-left:3px solid #ff7a00;padding-left:16px}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(26px,4vw,38px)}
+header p{margin:4px 0 0;color:#d9d9d9;font-size:14px}
+nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav a{flex:none;color:#e6e6e6;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding-block:18px 48px;max-width:1300px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px}
+input[type=search]{flex:1 1 200px}
+button{font:600 15px Inter,sans-serif;cursor:pointer;border-radius:12px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.pri{background:var(--wine);border-color:var(--wine);color:#fff}
+button.ghost{background:none;border-color:transparent}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.mnav{display:flex;align-items:center;gap:8px}
+.mnav h2{font-size:clamp(22px,3vw,30px);min-width:9em;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:13px;font-weight:600;color:var(--mut);text-align:center;padding:4px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:108px;padding:8px;text-align:left;font-weight:400;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.day:hover{border-color:var(--wine)}
+.day.out{opacity:.35}
+.day.today{box-shadow:inset 0 0 0 2px var(--wine)}
+.day .n{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.day .n b{font:600 18px Sora,sans-serif}
+.day .hl{font-size:12px;color:var(--holink);font-weight:600;line-height:1.2}
+.day.hol{background:var(--hol)}
+.day .cnt{font-size:13px;color:var(--offink);font-weight:600}
+.day .nm{font-size:12px;color:var(--mut);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day.off1{background:var(--off)}.day.off1 .big{color:var(--offink)}
+.day.dom1{background:var(--sunbg)}.day.dom1 .big{color:var(--sunink)}
+.day .big{font:600 15px Sora,sans-serif;margin-top:auto}
+.day .x{font-size:12px;color:var(--blueink);font-weight:600}
+.day .ab{font-size:12px;color:var(--abink);font-weight:600}.day.abs1{background:var(--ab)}.day.abs1 .big{color:var(--abink)}
+.tag.ab{background:var(--ab);color:var(--abink)}
+@media(max-width:700px){.cal{gap:3px}.day{min-height:64px;padding:5px;border-radius:10px}.day .nm,.day .hl{display:none}.day .n b{font-size:15px}.day .big{font-size:12px}.day .cnt{font-size:12px}}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--wine2);color:var(--ink)}
+.tag.dom{background:var(--sunbg);color:var(--sunink)}.tag.exc{background:var(--blue);color:var(--blueink)}.tag.off{background:var(--off);color:var(--offink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.list li{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
+.note{color:var(--mut);font-size:13px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.kpi{background:var(--wine2);border-radius:14px;padding:10px 16px}
+.kpi b{display:block;font:600 26px/1 Sora,sans-serif}.kpi span{font-size:13px;color:var(--mut)}
+.kpi.a{background:var(--wine);color:#fff}.kpi.a span{color:#fff3e6}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+th{color:var(--mut);font-weight:600}
+.emp td input,.emp td select{width:100%;min-height:40px;font-size:15px;padding:6px 8px}
+.dk{display:flex;gap:3px}
+.dk button{min-width:38px;min-height:38px;padding:0;font-size:12px;border-radius:9px}
+.dk button[aria-pressed=true]{background:var(--offink);border-color:var(--offink);color:#fff}
+.dk button.d[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#2a1a00}
+.grp{margin-bottom:16px}
+.grp ol{margin:10px 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.grp li{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--wine2);border-radius:12px;padding:6px 8px}
+.grp li .who{flex:1 1 180px;font-weight:600}
+.prev{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(620px,94vw);width:100%;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,8,14,.55)}
+.dh{background:#111;border-bottom:4px solid #ffc20e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dh p{margin:4px 0 0;color:#d9d9d9;font-size:14px}
+.dh button{background:rgba(255,255,255,.15);color:#fff;border:0;min-width:44px;font-size:20px}
+.db{padding:16px 20px 20px;max-height:70vh;overflow:auto}
+.form{display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.form .full{grid-column:1/-1}
+@media(max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;display:none;gap:10px;align-items:center;z-index:9;max-width:92vw;font-size:14px}
+#toast button{min-height:34px;background:none;color:var(--sun);border:0}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.status{font-size:13px;color:#ffc20e;font-weight:600}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div class="brand"><img src="logo.png" alt="Jiló na Manteiga · Restaurante e Pizzaria" width="700" height="277"><div><h1><span class="y">Escala</span> <span class="o">5x2</span></h1><p>Folgas da equipe · calendário · relatórios</p></div></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="status" id="status">Carregando dados…</span><button id="login" class="sm" style="background:#ffc20e;border-color:#ffc20e;color:#111">Entrar</button></div>
+  </div>
+  <nav id="nav">
+    <a href="#calendario" data-v="calendario">Calendário</a>
+    <a href="#relatorio" data-v="relatorio">Relatório do mês</a>
+    <a href="#equipe" data-v="equipe" class="adm" hidden>Equipe</a>
+    <a href="#domingos" data-v="domingos" class="adm" hidden>Domingos</a>
+    <a href="#ausencias" data-v="ausencias" class="adm" hidden>Ausências</a>
+  </nav>
+</header>
+<main class="band" id="main"><p class="empty">Carregando a escala…</p></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo">Desfazer</button></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+{
+const DN=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"],DL=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOMNOTE="Em todos os setores há revezamento de folga aos domingos.";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const dm=d=>`${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
+const wd=d=>(d.getDay()+6)%7;
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const short=n=>{const p=String(n).split(' ');return p.length>2?p[0]+' '+p[p.length-1]:n};
+const fullDays=f=>(f||[]).slice().sort((a,b)=>DN.indexOf(a)-DN.indexOf(b)).map(x=>DL[DN.indexOf(x)].toLowerCase()).join(' e ')||'sem folga fixa';
+const today=new Date();today.setHours(0,0,0,0);
+// feriados nacionais
+const HC={};
+function hol(y){
+  if(HC[y])return HC[y];
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;
+  const E=new Date(y,mo-1,da),r={};
+  [["01-01","Confraternização Universal"],["04-21","Tiradentes"],["05-01","Dia do Trabalho"],["09-07","Independência"],["10-12","N. Sra. Aparecida"],["11-02","Finados"],["11-15","Proclamação da República"],["11-20","Consciência Negra"],["12-25","Natal"]].forEach(([md,n])=>r[`${y}-${md}`]=n);
+  [[-48,"Carnaval"],[-47,"Carnaval"],[-2,"Sexta-feira Santa"],[60,"Corpus Christi"]].forEach(([o,n])=>r[ymd(addD(E,o))]=n);
+  return HC[y]=r;
+}
+const holName=d=>hol(d.getFullYear())[ymd(d)];
+// estado
+const AUS={atestado:'Atestado',ferias:'Férias',licenca:'Licença',banco:'Banco de horas'};
+let db=null,canWrite=false,isAdm=false,F={},E={},G={},A={},got={f:false,e:false,g:false,a:false};
+let st={mes:`${today.getFullYear()}-${pad(today.getMonth()+1)}`,setor:"",turno:"",func:"",q:"",rmes:"",rfunc:"",rsetor:""};
+try{Object.assign(st,JSON.parse(localStorage.getItem("escala5x2v3")||"{}"))}catch(e){}
+const keep=()=>{try{localStorage.setItem("escala5x2v3",JSON.stringify(st))}catch(e){}};
+const people=()=>Object.values(F).sort((a,b)=>String(a.nome).localeCompare(b.nome,'pt'));
+const setores=()=>[...new Set(Object.values(F).map(p=>p.setor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+// regra do dia
+function absOf(p,d){const k=ymd(d);return Object.values(A).find(a=>a.func===p.id&&a.inicio<=k&&k<=(a.fim||a.inicio))}
+const absLabel=a=>isAdm?AUS[a.tipo]||'Ausente':'Ausente';
+function status(p,d){
+  const w=wd(d),ab=absOf(p,d);
+  if(ab)return{off:false,why:'',closed:false,abs:ab,exc:null,motivo:''};let off=(p.folgas||[]).includes(DN[w]),why=off?'fixa':'';
+  for(const g of Object.values(G)){
+    if(g.ativo===false)continue;
+    const ms=g.membros||[],i=ms.findIndex(m=>m.func===p.id);
+    if(i<0||!g.inicio)continue;
+    const sun=addD(d,6-w),k=Math.round((sun-pd(g.inicio))/(7*864e5));
+    if(k>=0&&k%ms.length===i){if(w===6){off=true;why='domingo'}else if(ms[i].troca===DN[w]){off=false;why=''}}
+  }
+  const x=E[p.id+'_'+ymd(d)];
+  if(x){off=x.tipo==='folga';why=off?'exceção':'troca'}
+  const closed=!off&&p.turno==='Noite'&&w<2;
+  return{off,why,closed,abs:null,exc:x?p.id+'_'+ymd(d):null,motivo:x?.motivo||''};
+}
+const filt=()=>people().filter(p=>p.ativo!==false&&(!st.setor||p.setor===st.setor)&&(!st.turno||p.turno===st.turno||(st.turno!=="Noite"&&p.turno==="Dia e noite")||(st.turno==="Noite"&&p.turno==="Dia e noite"))&&(!st.q||norm(p.nome).includes(norm(st.q))));
+// gravação com desfazer
+let undo=[],tt;
+function toast(m,u){$('tmsg').textContent=m;$('undo').style.display=u?'':'none';$('toast').style.display='flex';clearTimeout(tt);tt=setTimeout(()=>$('toast').style.display='none',5000)}
+async function put(col,id,data,noUndo){
+  if(!db||!canWrite){toast('Só a administradora pode fazer alterações.');return false}
+  const prev=(col==='func'?F:col==='exc'?E:col==='aus'?A:G)[id];
+  try{
+    if(data===null)await db.collection(col).doc(id).delete();
+    else{const c={...data};delete c.id;await db.collection(col).doc(id).set(c)}
+    if(!noUndo){undo.push({col,id,prev:prev?{...prev}:null});toast('Alteração salva.',true)}
+    return true;
+  }catch(e){
+    if(e?.code==='permission-denied'||e?.code==='invalid_argument'){canWrite=false;isAdm=false;toast('Só a administradora pode fazer alterações.');render()}
+    else toast('Não foi possível salvar agora. Tente de novo.');
+    return false;
+  }
+}
+$('undo').onclick=async()=>{const u=undo.pop();if(!u)return;await put(u.col,u.id,u.prev,true);toast('Alteração desfeita.')};
+const newId=n=>norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)+'-'+Math.random().toString(36).slice(2,6);
+// telas
+const selFunc=(id,val,all)=>`<select id="${id}" aria-label="Funcionário">${all?`<option value="">${all}</option>`:''}${people().filter(p=>p.ativo!==false).map(p=>`<option value="${esc(p.id)}" ${p.id===val?'selected':''}>${esc(p.nome)}</option>`).join('')}</select>`;
+const selSetor=(id,val)=>`<select id="${id}" aria-label="Setor"><option value="">Todos os setores</option>${setores().map(s=>`<option ${s===val?'selected':''}>${esc(s)}</option>`).join('')}</select>`;
+function monthDays(ym){const[y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();return[...Array(n)].map((_,i)=>new Date(y,m-1,i+1))}
+function vCal(){
+  const[y,m]=st.mes.split('-').map(Number),first=new Date(y,m-1,1),start=addD(first,-wd(first));
+  const ps=st.func?people().filter(p=>p.id===st.func):filt();
+  const cells=[...Array(42)].map((_,i)=>addD(start,i)).filter((d,i)=>i<35||d.getMonth()===m-1);
+  const one=st.func?F[st.func]:null;
+  return `<div class="bar">
+    <div class="mnav"><button id="mp" aria-label="Mês anterior">‹</button><h2>${MES[m-1]} ${y}</h2><button id="mn" aria-label="Próximo mês">›</button><button class="ghost sm" id="mh">Hoje</button></div>
+  </div>
+  <div class="bar">${selFunc('cf',st.func,'Todos os funcionários')}${st.func?'':selSetor('cs',st.setor)+`<select id="ct" aria-label="Turno"><option value="">Dia e noite</option><option ${st.turno==='Dia'?'selected':''}>Dia</option><option ${st.turno==='Noite'?'selected':''}>Noite</option></select><input id="cq" type="search" placeholder="Buscar funcionário" value="${esc(st.q)}">`}</div>
+  ${one?`<p class="note" style="margin:-6px 0 10px">${esc(one.setor)} · turno ${esc(String(one.turno).toLowerCase())} · folga fixa: ${esc(fullDays(one.folgas))}</p>`:''}
+  <div class="cal">${DN.map(d=>`<div class="h">${d}</div>`).join('')}
+  ${cells.map(d=>{
+    const out=d.getMonth()!==m-1,h=holName(d);
+    if(one){const s=status(one,d);return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${s.abs?'abs1':s.off?(wd(d)===6?'dom1':'off1'):''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b></span>${h?`<span class="hl">${esc(h)}</span>`:''}<span class="big">${s.abs?esc(absLabel(s.abs)):s.off?'Folga':s.closed?'Fechado':''}</span>${s.why==='exceção'||s.why==='troca'?`<span class="x">${s.why==='troca'?'Trabalha (troca)':'Folga extra'}</span>`:''}</button>`}
+    const offs=ps.filter(p=>status(p,d).off),xs=offs.filter(p=>status(p,d).exc).length,abn=ps.filter(p=>absOf(p,d)).length;
+    return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b>${offs.length?`<span class="cnt">${offs.length} folga${offs.length>1?'s':''}</span>`:''}</span>${h?`<span class="hl">${esc(h)}</span>`:''}${offs.slice(0,3).map(p=>`<span class="nm">${esc(short(p.nome))}</span>`).join('')}${offs.length>3?`<span class="nm">+${offs.length-3}</span>`:''}${abn?`<span class="ab">${abn} ausente${abn>1?'s':''}</span>`:''}${xs?`<span class="x">${xs} lançamento${xs>1?'s':''}</span>`:''}</button>`}).join('')}
+  </div>
+  <p class="note">Toque em um dia para ver quem folga${isAdm?' e lançar uma troca ou folga extra':''}. ${DOMNOTE}</p>`;
+}
+function dayDlg(ds){
+  const d=pd(ds),ps=st.func?people().filter(p=>p.id===st.func):filt(),h=holName(d);
+  const offs=ps.map(p=>[p,status(p,d)]).filter(([,s])=>s.off),on=ps.map(p=>[p,status(p,d)]).filter(([,s])=>!s.off&&!s.closed&&!s.abs),abs=ps.map(p=>[p,status(p,d)]).filter(([,s])=>s.abs);
+  const trocas=ps.map(p=>[p,status(p,d)]).filter(([,s])=>s.why==='troca');
+  const bySec={};on.forEach(([p])=>(bySec[p.setor]=bySec[p.setor]||[]).push(p));
+  const tag=s=>s.why==='domingo'?'<span class="tag dom">domingo</span>':s.why==='exceção'?'<span class="tag exc">folga extra</span>':'<span class="tag off">fixa</span>';
+  $('dlg').innerHTML=`<div class="dh"><div><h2>${DL[wd(d)]}, ${dm(d)}/${d.getFullYear()}</h2><p>${h?esc(h)+' · ':''}${offs.length} de folga${abs.length?' · '+abs.length+' ausente'+(abs.length>1?'s':''):''} · ${on.length} em serviço</p></div><button id="dx" aria-label="Fechar">×</button></div>
+  <div class="db">
+   <h3>De folga</h3>
+   <ul class="list">${offs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span>${tag(s)}${s.exc&&isAdm?` <button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</span></li>`).join('')||'<li class="note">Ninguém de folga.</li>'}</ul>
+   ${trocas.length?`<h3 style="margin-top:14px">Trabalha por troca</h3><ul class="list">${trocas.map(([p,s])=>`<li><span>${esc(p.nome)}${s.motivo?` <span class="note">${esc(s.motivo)}</span>`:''}</span>${isAdm?`<button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</li>`).join('')}</ul>`:''}
+   ${abs.length?`<h3 style="margin-top:14px">Ausentes</h3><ul class="list">${abs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span class="tag ab">${esc(absLabel(s.abs))}</span></li>`).join('')}</ul>`:''}
+   <h3 style="margin-top:14px">Em serviço</h3>
+   ${Object.keys(bySec).sort().map(k=>`<p style="margin:6px 0 0"><b style="font-size:14px">${esc(k)}:</b> <span class="note">${bySec[k].map(p=>esc(short(p.nome))).join(', ')}</span></p>`).join('')||'<p class="note">Ninguém em serviço.</p>'}
+   ${isAdm?`<h3 style="margin-top:18px">Lançar troca ou folga extra</h3>
+   <form id="xf" class="form" style="margin-top:8px">
+    <label class="full">Funcionário${selFunc('xp',st.func||'')}</label>
+    <label>Tipo<select id="xt"><option value="folga">Folga neste dia</option><option value="trabalho">Trabalha neste dia</option></select></label>
+    <label>Motivo (opcional)<input id="xm" maxlength="80" placeholder="Ex.: troca com a Josiane"></label>
+    <div class="full"><button class="pri" type="submit">Salvar lançamento</button></div>
+   </form>`:''}
+  </div>`;
+  $('dlg').showModal();
+  $('dx').onclick=()=>$('dlg').close();
+  $('dlg').querySelectorAll('[data-rx]').forEach(b=>b.onclick=async()=>{if(await put('exc',b.dataset.rx,null))dayDlg(ds)});
+  if($('xf'))$('xf').onsubmit=async e=>{e.preventDefault();const pid=$('xp').value;if(!pid)return;
+    if(await put('exc',pid+'_'+ds,{func:pid,data:ds,tipo:$('xt').value,motivo:$('xm').value.trim()}))dayDlg(ds)};
+}
+function report(){
+  const ym=st.rmes||st.mes,days=monthDays(ym),[y,m]=ym.split('-').map(Number);
+  let ps=people().filter(p=>p.ativo!==false&&(!st.rsetor||p.setor===st.rsetor));
+  if(st.rfunc)ps=ps.filter(p=>p.id===st.rfunc);
+  const rows=ps.map(p=>{const ds=days.map(d=>[d,status(p,d)]).filter(([,s])=>s.off);const ab={};days.forEach(d=>{const a=absOf(p,d);if(a)ab[a.tipo]=(ab[a.tipo]||0)+1});const abd=days.map(d=>[d,absOf(p,d)]).filter(([,a])=>a);return{p,ds,ab,abd,abTxt:Object.entries(ab).map(([k,n])=>`${AUS[k]||k}: ${n} dia${n>1?'s':''}`).join(' · '),dom:ds.filter(([d])=>wd(d)===6).length,ex:days.filter(d=>status(p,d).exc).length,tr:days.map(d=>[d,status(p,d)]).filter(([,s])=>s.why==='troca')}});
+  return{ym,y,m,rows,title:`Relatório de folgas · ${MES[m-1]} de ${y}`};
+}
+function vRel(){
+  const R=report(),one=st.rfunc&&R.rows[0];
+  return `<div class="bar"><label>Mês<input type="month" id="rm" value="${esc(R.ym)}"></label><label>Funcionário${selFunc('rf',st.rfunc,'Todos')}</label>${st.rfunc?'':`<label>Setor${selSetor('rs',st.rsetor)}</label>`}</div>
+  <div class="bar"><button class="pri" id="bpdf">Baixar PDF</button><button id="bcsv">Baixar planilha</button><button id="bcp">Copiar texto</button><span class="note" id="rmsg"></span></div>
+  <h2>${esc(R.title)}</h2>
+  ${one?`<div class="kpis"><div class="kpi a"><b>${one.ds.length}</b><span>folgas no mês</span></div><div class="kpi"><b>${one.dom}</b><span>domingos de folga</span></div><div class="kpi"><b>${one.ex}</b><span>lançamentos (trocas e extras)</span></div><div class="kpi"><b>${one.abd.length}</b><span>dias de ausência</span></div></div>${one.abTxt?`<p class="note" style="margin-top:-4px">${esc(one.abTxt)}</p>`:''}
+   <p>${esc(one.p.nome)} · ${esc(one.p.setor)} · turno ${esc(String(one.p.turno).toLowerCase())} · folga fixa: ${esc(fullDays(one.p.folgas))}</p>
+   <div class="box"><div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Tipo</th></tr></thead><tbody>${one.ds.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>${s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+esc(s.motivo):''):'Folga fixa'}${holName(d)?' · feriado: '+esc(holName(d)):''}</td></tr>`).join('')}${one.tr.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>Trabalha por troca${s.motivo?' · '+esc(s.motivo):''}</td></tr>`).join('')}${one.abd.map(([d,a])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td><span class="tag ab">${esc(absLabel(a))}</span></td></tr>`).join('')}</tbody></table></div></div>`
+  :`<div class="kpis"><div class="kpi a"><b>${R.rows.length}</b><span>funcionários</span></div><div class="kpi"><b>${R.rows.reduce((a,r)=>a+r.ds.length,0)}</b><span>folgas no mês</span></div></div>
+   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Setor</th><th>Turno</th><th>Datas de folga</th><th>Total</th><th>Ausências</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.p.nome)}</td><td>${esc(r.p.setor)}</td><td>${esc(r.p.turno)}</td><td>${r.ds.map(([d])=>dm(d)).join(', ')}</td><td>${r.ds.length}</td><td>${isAdm?esc(r.abTxt):(r.abd.length?r.abd.length+' dia(s)':'')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ninguém com esses filtros.</td></tr>'}</tbody></table></div></div>`}
+  <p class="note">${DOMNOTE}</p>`;
+}
+let dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
+async function save(filename,data){
+  if(!dl){$('rmsg').textContent='Baixar não está disponível aqui. Use Copiar texto.';return}
+  try{await dl.save({filename,data});$('rmsg').textContent='Arquivo pronto.'}catch(e){$('rmsg').textContent=e?.code==='declined'?'Download cancelado.':'Não foi possível baixar agora.'}
+}
+function relPDF(){
+  const R=report(),J=window.jspdf;
+  if(!J){$('rmsg').textContent='O gerador de PDF não carregou. Use Baixar planilha.';return}
+  const one=st.rfunc&&R.rows[0],doc=new J.jsPDF({orientation:one?'portrait':'landscape',unit:'mm',format:'a4'});
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(17,17,17);doc.rect(0,0,W,22,'F');doc.setFillColor(255,194,14);doc.rect(0,22,W,1.5,'F');doc.setTextColor(255,122,0);doc.setFontSize(9);doc.text('JILÓ NA MANTEIGA · ESCALA 5x2',12,8);doc.setTextColor(255);doc.setFontSize(15);doc.text(R.title,12,16);
+  doc.setTextColor(30);doc.setFontSize(10);let yy=30;
+  if(one){
+    [[`Funcionário: ${one.p.nome}`],[`Setor: ${one.p.setor}   ·   Turno: ${one.p.turno}`],[`Folga fixa: ${fullDays(one.p.folgas)}`],[`Total de folgas no mês: ${one.ds.length}   ·   Domingos: ${one.dom}`],[`Ausências: ${one.abTxt||'nenhuma'}`]].forEach(([t])=>{doc.text(t,12,yy);yy+=6});
+    doc.autoTable({startY:yy+2,head:[["Data","Dia","Tipo"]],body:[...one.ds.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],(s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+s.motivo:''):'Folga fixa')+(holName(d)?' · feriado':'')]),...one.tr.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],'Trabalha por troca'+(s.motivo?' · '+s.motivo:'')]),...one.abd.map(([d,a])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],AUS[a.tipo]||'Ausente'])],headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:10},margin:{left:12,right:12}});
+  }else{
+    doc.autoTable({startY:yy,head:[["Nº","Funcionário","Setor","Turno","Datas de folga","Total","Ausências"]],body:R.rows.map((r,i)=>[i+1,r.p.nome,r.p.setor,r.p.turno,r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.abTxt]),headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:8.5},columnStyles:{4:{cellWidth:95}},margin:{left:10,right:10}});
+  }
+  let fy=doc.lastAutoTable.finalY+8;const H=doc.internal.pageSize.getHeight();if(fy>H-30){doc.addPage();fy=20}
+  doc.setFontSize(9);doc.text(DOMNOTE,12,fy);doc.text('Esta escala poderá sofrer alterações a qualquer momento.',12,fy+5);
+  doc.text('______________________________',12,fy+22);doc.text('Responsável pela escala',12,fy+27);doc.text('Data: ____/____/______',W-60,fy+27);
+  const nm=one?norm(one.p.nome).replace(/[^a-z0-9]+/g,'_'):'equipe';
+  save(`folgas_${nm}_${R.ym}.pdf`,doc.output('blob'));
+}
+function relCSV(){
+  const R=report(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  const lines=[["Funcionário","Setor","Turno","Folga fixa","Datas de folga","Total","Domingos","Ausências"].map(q).join(';'),...R.rows.map(r=>[r.p.nome,r.p.setor,r.p.turno,fullDays(r.p.folgas),r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.dom,isAdm?r.abTxt:r.abd.length].map(q).join(';')),'',q(DOMNOTE)];
+  save(`folgas_${R.ym}.csv`,'﻿'+lines.join('\r\n'));
+}
+function relTXT(){
+  const R=report();
+  const t=R.title+'\n\n'+R.rows.map(r=>`${r.p.nome} (${r.p.setor}, ${r.p.turno}): ${r.ds.map(([d])=>dm(d)).join(', ')} · total ${r.ds.length}${r.abd.length?' · ausências: '+(isAdm?r.abTxt:r.abd.length+' dia(s)'):''}`).join('\n')+'\n\n'+DOMNOTE;
+  navigator.clipboard.writeText(t).then(()=>$('rmsg').textContent='Texto copiado.',()=>$('rmsg').textContent='Não foi possível copiar.');
+}
+function vEq(){
+  const ps=people().filter(p=>(!st.setor||p.setor===st.setor)&&(!st.q||norm(p.nome).includes(norm(st.q))));
+  if(!Object.keys(F).length&&isAdm)return `<div class="box"><h3>Nenhum funcionário cadastrado</h3><p>Importe a equipe e os revezamentos que já montamos.</p><button class="pri" id="seed">Importar equipe inicial</button></div>`;
+  return `<div class="bar">${selSetor('es',st.setor)}<input id="eq" type="search" placeholder="Buscar funcionário" value="${esc(st.q)}"><button class="pri" id="eadd">Adicionar funcionário</button></div>
+  <datalist id="dls">${setores().map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
+  <div class="box"><div class="scroll"><table class="emp"><thead><tr><th style="min-width:220px">Nome</th><th style="min-width:150px">Setor</th><th style="min-width:120px">Turno</th><th>Folgas fixas</th><th style="min-width:180px">Observação</th><th></th></tr></thead><tbody>
+  ${ps.map(p=>`<tr data-id="${esc(p.id)}"><td><input data-k="nome" value="${esc(p.nome)}" aria-label="Nome"></td><td><input data-k="setor" list="dls" value="${esc(p.setor)}" aria-label="Setor"></td><td><select data-k="turno" aria-label="Turno">${["Dia","Noite","Dia e noite"].map(t=>`<option ${t===p.turno?'selected':''}>${t}</option>`).join('')}</select></td><td><div class="dk">${DN.map(d=>`<button class="${d==='Dom'?'d':''}" data-dk="${d}" aria-pressed="${(p.folgas||[]).includes(d)}" aria-label="Folga ${d}">${d}</button>`).join('')}</div></td><td><input data-k="obs" value="${esc(p.obs||'')}" aria-label="Observação"></td><td><button class="sm ghost" data-del="${esc(p.id)}">Remover</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum funcionário.</td></tr>'}
+  </tbody></table></div></div>
+  <p class="note">As alterações são salvas na hora. Use Desfazer, na mensagem que aparece embaixo, se errar.</p>`;
+}
+const gTurno=g=>/^Noite ·/.test(g.nome)?'Noite':(/^Dia ·/.test(g.nome)||g.id==='buffet')?'Dia':'';
+const gSetor=g=>String(g.nome).replace(/^(Dia|Noite) · /,'');
+function vDom(){
+  const all=Object.values(G).sort((a,b)=>String(a.nome).localeCompare(b.nome,'pt'));
+  if(!st.grp||!G[st.grp])st.grp=(all.find(g=>g.ativo!==false)||all[0]||{}).id||'';
+  const gs=all.filter(g=>g.id===st.grp);
+  const nextSun=addD(today,(6-wd(today)+7)%7);
+  return `<div class="bar"><h2 style="flex:1">Revezamento de domingos</h2><button class="pri" id="gadd">Novo revezamento</button></div>
+  <p class="note" style="margin-top:-6px">Em cada domingo, folga uma pessoa da lista, na ordem. Nessa semana, ela trabalha no dia escolhido em "troca" e folga no domingo. Um revezamento só entra na escala quando está ligado.</p>
+  <div class="box" style="margin:10px 0 14px;background:var(--wine2);border:0"><b>Ligado ou desligado?</b>
+   <p style="margin:6px 0 0"><b>Ligado:</b> o revezamento vale na escala. A cada domingo, a próxima pessoa da lista folga no domingo e trabalha no dia de "troca" daquela semana. O calendário e os relatórios já mostram isso.</p>
+   <p style="margin:6px 0 0"><b>Desligado:</b> a lista fica guardada, mas não muda nenhuma folga. Use enquanto estiver montando a ordem.</p></div>
+  <label style="margin:0 0 14px;max-width:460px">Setor<select id="gsel">${[['Dia','Turno do dia'],['Noite','Turno da noite'],['','Outros']].map(([k,l])=>{const gg=all.filter(g=>gTurno(g)===k);return gg.length?`<optgroup label="${l}">${gg.map(g=>`<option value="${esc(g.id)}" ${st.grp===g.id?'selected':''}>${esc(gSetor(g))}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+  ${gs.map(g=>{const ms=g.membros||[];return `<div class="box grp" data-g="${esc(g.id)}">
+    <div class="bar" style="margin:0 0 8px"><span class="tag ${g.ativo===false?'':'dom'}">${g.ativo===false?'Desligado':'Ligado'}</span><button class="sm ${g.ativo===false?'pri':''}" data-gon="1">${g.ativo===false?'Ligar revezamento':'Desligar'}</button></div>
+    <div class="form"><label>Nome do revezamento<input data-gk="nome" value="${esc(g.nome)}"></label><label>Primeiro domingo<input type="date" data-gk="inicio" value="${esc(g.inicio)}"></label></div>
+    <ol>${ms.map((m,i)=>`<li><span class="who">${i+1}. ${esc(F[m.func]?.nome||'Funcionário removido')}</span><label style="display:flex;align-items:center;gap:6px">troca<select data-mt="${i}">${DN.slice(0,6).map(d=>`<option ${d===m.troca?'selected':''}>${d}</option>`).join('')}</select></label><button class="sm" data-up="${i}" aria-label="Subir" ${i===0?'disabled':''}>↑</button><button class="sm" data-dn="${i}" aria-label="Descer" ${i===ms.length-1?'disabled':''}>↓</button><button class="sm ghost" data-mr="${i}">Tirar</button></li>`).join('')||'<li class="note">Ninguém ainda.</li>'}</ol>
+    <div class="bar" style="margin:0">${selFunc('ga_'+g.id,'')}<button data-ma="1">Adicionar à lista</button><button class="ghost" data-gdel="1">Apagar revezamento</button></div>
+    ${ms.length&&g.inicio?`<div class="prev">${[...Array(6)].map((_,k)=>{const s=addD(nextSun,7*k),kk=Math.round((s-pd(g.inicio))/(7*864e5));const m=kk>=0?ms[kk%ms.length]:null;return `<span class="tag dom">${dm(s)}: ${esc(m?short(F[m.func]?.nome||'?'):'ainda não começou')}</span>`}).join('')}</div>`:''}
+  </div>`}).join('')||'<p class="empty">Nenhum revezamento cadastrado.</p>'}
+  <p class="note">${DOMNOTE}</p>`;
+}
+function vAus(){
+  const ym=st.ames||st.mes,[y,m]=ym.split('-').map(Number),ini=`${ym}-01`,fim=ymd(new Date(y,m,0));
+  const list=Object.values(A).filter(a=>a.inicio<=fim&&(a.fim||a.inicio)>=ini).sort((a,b)=>a.inicio.localeCompare(b.inicio));
+  const nd=a=>Math.round((pd(a.fim||a.inicio)-pd(a.inicio))/864e5)+1;
+  return `<h2>Ausências</h2><p class="note">Atestado, férias, licença ou banco de horas. Nos dias marcados, a pessoa aparece como ausente no calendário e nos relatórios. Só você vê as ausências; a equipe não tem acesso a elas.</p>
+  <div class="box" style="margin:12px 0"><h3>Lançar ausência</h3>
+   <form id="af" class="form" style="margin-top:8px">
+    <label class="full">Funcionário${selFunc('ap','')}</label>
+    <label>Tipo<select id="at">${Object.entries(AUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+    <label>Observação (opcional)<input id="ao" maxlength="80" placeholder="Ex.: CID não informado"></label>
+    <label>De<input type="date" id="ai" required value="${ymd(today)}"></label>
+    <label>Até<input type="date" id="aa" required value="${ymd(today)}"></label>
+    <div class="full"><button class="pri" type="submit">Salvar ausência</button> <span class="note" id="amsg"></span></div>
+   </form></div>
+  <div class="bar"><label>Mês<input type="month" id="am" value="${esc(ym)}"></label></div>
+  <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Tipo</th><th>Período</th><th>Dias</th><th>Observação</th><th></th></tr></thead><tbody>
+  ${list.map(a=>`<tr><td>${esc(F[a.func]?.nome||'Funcionário removido')}</td><td><span class="tag ab">${esc(AUS[a.tipo]||a.tipo)}</span></td><td>${dm(pd(a.inicio))} a ${dm(pd(a.fim||a.inicio))}</td><td>${nd(a)}</td><td>${esc(a.obs||'')}</td><td><button class="sm ghost" data-ad="${esc(a.id)}">Remover</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma ausência neste mês.</td></tr>'}
+  </tbody></table></div></div>`;
+}
+const views={calendario:vCal,relatorio:vRel,equipe:vEq,domingos:vDom,ausencias:vAus};const admOnly=new Set(['equipe','domingos','ausencias']);
+function render(){
+  let v=views[location.hash.slice(1)]?location.hash.slice(1):'calendario';if(admOnly.has(v)&&!isAdm)v='calendario';
+  document.querySelectorAll('.adm').forEach(a=>a.hidden=!isAdm);
+  document.querySelectorAll('#nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(!got.f){$('main').innerHTML=`<p class="empty">${db===null&&loadedOnce?'Não foi possível abrir os dados da escala.':'Carregando a escala…'}</p>`;return}
+  const a=document.activeElement,aid=a&&a.id,pos=a&&a.selectionStart;
+  $('main').innerHTML=views[v]();keep();
+  if(aid&&$(aid)&&$(aid).tagName==='INPUT'){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
+}
+let loadedOnce=false,pending=false;
+const later=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;
+  const a=document.activeElement;if(a&&a.closest&&a.closest('.emp,.grp')&&a.tagName==='INPUT')return; render()})};
+// eventos
+const M=$('main');
+M.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='mp'||b.id==='mn'){const[y,m]=st.mes.split('-').map(Number);const d=new Date(y,m-1+(b.id==='mn'?1:-1),1);st.mes=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;render()}
+  else if(b.id==='mh'){st.mes=`${today.getFullYear()}-${pad(today.getMonth()+1)}`;render()}
+  else if(b.dataset.d)dayDlg(b.dataset.d);
+  else if(b.dataset.gs!==undefined){st.grp=b.dataset.gs;render()}
+  else if(b.dataset.ad){const a=A[b.dataset.ad];confirmDlg(`Remover a ausência de ${F[a?.func]?.nome||''}?`,()=>put('aus',b.dataset.ad,null))}
+  else if(b.id==='seed'){b.disabled=true;await importSeed()}
+  else if(b.id==='bpdf')relPDF();else if(b.id==='bcsv')relCSV();else if(b.id==='bcp')relTXT();
+  else if(b.dataset.dk){const id=b.closest('tr').dataset.id,p=F[id],f=new Set(p.folgas||[]);f.has(b.dataset.dk)?f.delete(b.dataset.dk):f.add(b.dataset.dk);await put('func',id,{...p,folgas:DN.filter(d=>f.has(d))})}
+  else if(b.dataset.del){confirmDlg(`Remover ${F[b.dataset.del]?.nome} da escala?`,()=>put('func',b.dataset.del,null))}
+  else if(b.id==='eadd'){const id=newId('novo funcionario');await put('func',id,{nome:'Novo funcionário',setor:st.setor||'',turno:'Dia',folgas:[],obs:'',ativo:true});st.q='';render();setTimeout(()=>{const i=M.querySelector(`tr[data-id="${id}"] input`);i&&i.select()},50)}
+  else if(b.id==='gadd'){const nid=newId('revezamento');st.grp=nid;await put('dom',nid,{nome:'Novo revezamento',ativo:false,inicio:ymd(addD(today,(6-wd(today)+7)%7)),membros:[]})}
+  else{const gEl=b.closest('[data-g]');if(!gEl)return;const g=G[gEl.dataset.g],ms=[...(g.membros||[])].map(x=>({...x}));
+    if(b.dataset.up){const i=+b.dataset.up;[ms[i-1],ms[i]]=[ms[i],ms[i-1]]}
+    else if(b.dataset.dn){const i=+b.dataset.dn;[ms[i+1],ms[i]]=[ms[i],ms[i+1]]}
+    else if(b.dataset.mr)ms.splice(+b.dataset.mr,1);
+    else if(b.dataset.ma){const pid=$('ga_'+g.id).value;if(!pid||ms.some(x=>x.func===pid))return;const f=F[pid]?.folgas||[];ms.push({func:pid,troca:f.find(d=>d!=='Dom')||'Seg'})}
+    else if(b.dataset.gon){await put('dom',g.id,{...g,ativo:g.ativo===false});return}
+    else if(b.dataset.gdel){confirmDlg(`Apagar o revezamento "${g.nome}"?`,()=>put('dom',g.id,null));return}
+    else return;
+    await put('dom',g.id,{...g,membros:ms})}
+});
+M.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='cf'){st.func=t.value;render()}else if(t.id==='cs'){st.setor=t.value;render()}else if(t.id==='ct'){st.turno=t.value;render()}
+  else if(t.id==='rm'){st.rmes=t.value;render()}else if(t.id==='rf'){st.rfunc=t.value;render()}else if(t.id==='rs'){st.rsetor=t.value;render()}
+  else if(t.id==='es'){st.setor=t.value;render()}
+  else if(t.id==='am'){st.ames=t.value;render()}
+  else if(t.id==='gsel'){st.grp=t.value;render()}
+  else if(t.dataset.k){const id=t.closest('tr').dataset.id,p=F[id],v=t.value.trim();if(v===(p[t.dataset.k]||''))return;if(t.dataset.k==='nome'&&!v){t.value=p.nome;return}await put('func',id,{...p,[t.dataset.k]:v})}
+  else if(t.dataset.gk){const g=G[t.closest('[data-g]').dataset.g],v=t.value.trim();if(!v||v===g[t.dataset.gk])return;await put('dom',g.id,{...g,[t.dataset.gk]:v})}
+  else if(t.dataset.mt){const g=G[t.closest('[data-g]').dataset.g],ms=(g.membros||[]).map(x=>({...x}));ms[+t.dataset.mt].troca=t.value;await put('dom',g.id,{...g,membros:ms})}
+});
+M.addEventListener('submit',async e=>{if(e.target.id!=='af')return;e.preventDefault();const p=$('ap').value,i=$('ai').value,f=$('aa').value;if(!p||!i||!f)return;if(f<i){$('amsg').textContent='A data final é antes da inicial.';return}
+  if(await put('aus',newId('aus-'+(F[p]?.nome||'')),{func:p,tipo:$('at').value,inicio:i,fim:f,obs:$('ao').value.trim()}))$('ao').value=''});
+M.addEventListener('input',e=>{const t=e.target;if(t.id==='cq'||t.id==='eq'){st.q=t.value;render()}});
+function confirmDlg(msg,ok){
+  $('dlg').innerHTML=`<div class="dh"><div><h2>Confirmar</h2></div><button id="dx" aria-label="Fechar">×</button></div><div class="db"><p>${esc(msg)}</p><div class="bar"><button class="pri" id="cy">Sim, remover</button><button id="cn">Cancelar</button></div></div>`;
+  $('dlg').showModal();$('dx').onclick=$('cn').onclick=()=>$('dlg').close();$('cy').onclick=async()=>{$('dlg').close();await ok()};
+}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+addEventListener('hashchange',render);
+render();
+// dados
+const CFG=window.FIREBASE_CONFIG||{},ADMIN=String(window.ADMIN_EMAIL||'').toLowerCase();
+let auth=null,unAus=null;
+function loginDlg(){
+  if(auth?.currentUser){auth.signOut();return}
+  $('dlg').innerHTML=`<div class="dh"><div><h2>Entrar como administradora</h2><p>Só a administradora pode fazer alterações.</p></div><button id="dx" aria-label="Fechar">×</button></div>
+  <div class="db"><form id="lf" class="form"><label class="full">E-mail<input type="email" id="le" autocomplete="username" required></label><label class="full">Senha<input type="password" id="lp" autocomplete="current-password" required></label>
+  <div class="full"><button class="pri" type="submit">Entrar</button> <button type="button" class="ghost" id="lr">Esqueci a senha</button> <span class="note" id="lmsg"></span></div></form></div>`;
+  $('dlg').showModal();$('dx').onclick=()=>$('dlg').close();
+  $('lf').onsubmit=async e=>{e.preventDefault();$('lmsg').textContent='Entrando…';
+    try{await auth.signInWithEmailAndPassword($('le').value.trim(),$('lp').value);$('dlg').close()}
+    catch(err){$('lmsg').textContent='E-mail ou senha incorretos.'}};
+  $('lr').onclick=async()=>{const em=$('le').value.trim();if(!em){$('lmsg').textContent='Digite o e-mail primeiro.';return}
+    try{await auth.sendPasswordResetEmail(em);$('lmsg').textContent='Enviamos um link para trocar a senha.'}catch(err){$('lmsg').textContent='Não foi possível enviar.'}};
+}
+$('login').onclick=loginDlg;
+async function importSeed(){
+  try{const S=await (await fetch('seed.json')).json();let n=0;
+    for(const col of ['func','dom']){for(const [id,d] of Object.entries(S[col]||{})){await db.collection(col).doc(id).set(d);n++}}
+    toast(`Equipe inicial importada (${n} registros).`)}catch(e){toast('Não foi possível importar.')}
+}
+(async()=>{
+  const timer=setTimeout(()=>{if(!got.f){$('status').textContent='Os dados ainda não chegaram. Verifique a conexão.'}},10000);
+  loadedOnce=true;
+  if(!window.firebase||!CFG.apiKey){clearTimeout(timer);$('status').textContent='Configuração do Firebase pendente';$('main').innerHTML='<p class="empty">O aplicativo ainda não foi ligado ao Firebase. Preencha o arquivo firebase-config.js.</p>';return}
+  firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();
+  auth.onAuthStateChanged(u=>{
+    isAdm=!!u&&(!ADMIN||String(u.email).toLowerCase()===ADMIN);canWrite=isAdm;
+    $('login').textContent=u?'Sair':'Entrar';
+    $('status').textContent=isAdm?'Administradora: Patrocina de Azevedo':u?'Usuário sem permissão de edição':'Modo consulta';
+    if(unAus){unAus();unAus=null}for(const k of Object.keys(A))delete A[k];
+    if(isAdm)unAus=db.collection('aus').onSnapshot(s=>{for(const k of Object.keys(A))delete A[k];s.docs.forEach(d=>A[d.id]={id:d.id,...d.data()});later()},()=>{});
+    render();
+  });
+  const sub=(col,map,flag)=>db.collection(col).onSnapshot(s=>{
+      for(const k of Object.keys(map))delete map[k];
+      s.docs.forEach(d=>map[d.id]={id:d.id,...d.data()});
+      if(!s.metadata.fromCache){got[flag]=true;clearTimeout(timer)}
+      else if(flag==='f'&&s.size)got.f=true;
+      later();
+    },err=>{clearTimeout(timer);$('status').textContent='Não foi possível carregar os dados.'});
+  sub('func',F,'f');sub('exc',E,'e');sub('dom',G,'g');
+})();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
