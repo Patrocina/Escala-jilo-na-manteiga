@@ -8,7 +8,7 @@ service cloud.firestore {
     match /func/{id} { allow read: if true; allow write: if isAdmin(); }
     match /exc/{id}  { allow read: if true; allow write: if isAdmin(); }
     match /dom/{id}  { allow read: if true; allow write: if isAdmin(); }
-    // Ausências (atestado, férias, licença, banco de horas): só a administradora vê e altera.
-    match /aus/{id}  { allow read, write: if isAdmin(); }
+    // Faltas e ausências: todos consultam; só a administradora altera.
+    match /aus/{id}  { allow read: if true; allow write: if isAdmin(); }
   }
 }

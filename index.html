@@ -170,7 +170,7 @@ const people=()=>Object.values(F).sort((a,b)=>String(a.nome).localeCompare(b.nom
 const setores=()=>[...new Set(Object.values(F).map(p=>p.setor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
 // regra do dia
 function absOf(p,d){const k=ymd(d);return Object.values(A).find(a=>a.func===p.id&&a.inicio<=k&&k<=(a.fim||a.inicio))}
-const absLabel=a=>isAdm?AUS[a.tipo]||'Ausente':'Ausente';
+const absLabel=a=>AUS[a.tipo]||'Ausente';
 function status(p,d){
   const w=wd(d),ab=absOf(p,d);
   if(ab)return{off:false,why:'',closed:false,abs:ab,exc:null,motivo:''};let off=(p.folgas||[]).includes(DN[w]),why=off?'fixa':'';
@@ -225,7 +225,7 @@ function vCal(){
     const out=d.getMonth()!==m-1,h=holName(d);
     if(one){const s=status(one,d);return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${s.abs?'abs1':s.off?(wd(d)===6?'dom1':'off1'):''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b></span>${h?`<span class="hl">${esc(h)}</span>`:''}<span class="big">${s.abs?esc(absLabel(s.abs)):s.off?'Folga':s.closed?'Fechado':''}</span>${s.why==='exceção'||s.why==='troca'?`<span class="x">${s.why==='troca'?'Trabalha (troca)':'Folga extra'}</span>`:''}</button>`}
     const offs=ps.filter(p=>status(p,d).off),xs=offs.filter(p=>status(p,d).exc).length,abn=ps.filter(p=>absOf(p,d)).length;
-    return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b>${offs.length?`<span class="cnt">${offs.length} folga${offs.length>1?'s':''}</span>`:''}</span>${h?`<span class="hl">${esc(h)}</span>`:''}${offs.slice(0,3).map(p=>`<span class="nm">${esc(short(p.nome))}</span>`).join('')}${offs.length>3?`<span class="nm">+${offs.length-3}</span>`:''}${abn?`<span class="ab">${abn} ausente${abn>1?'s':''}</span>`:''}${xs?`<span class="x">${xs} lançamento${xs>1?'s':''}</span>`:''}</button>`}).join('')}
+    return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b>${offs.length?`<span class="cnt">${offs.length} folga${offs.length>1?'s':''}</span>`:''}</span>${h?`<span class="hl">${esc(h)}</span>`:''}${offs.slice(0,3).map(p=>`<span class="nm">${esc(short(p.nome))}</span>`).join('')}${offs.length>3?`<span class="nm">+${offs.length-3}</span>`:''}${ps.map(p=>[p,absOf(p,d)]).filter(([,a])=>a).slice(0,2).map(([p,a])=>`<span class="ab">${esc(absLabel(a))}: ${esc(short(p.nome))}</span>`).join('')}${abn>2?`<span class="ab">+${abn-2} ausente${abn-2>1?'s':''}</span>`:''}${xs?`<span class="x">${xs} lançamento${xs>1?'s':''}</span>`:''}</button>`}).join('')}
   </div>
   <p class="note">Toque em um dia para ver quem folga${isAdm?' e lançar falta, atestado, férias, licença, banco de horas, troca ou folga extra':''}. ${DOMNOTE}</p>`;
 }
@@ -237,13 +237,13 @@ function dayDlg(ds){
   const tag=s=>s.why==='domingo'?'<span class="tag dom">domingo</span>':s.why==='exceção'?'<span class="tag exc">folga extra</span>':'<span class="tag off">fixa</span>';
   $('dlg').innerHTML=`<div class="dh"><div><h2>${DL[wd(d)]}, ${dm(d)}/${d.getFullYear()}</h2><p>${h?esc(h)+' · ':''}${offs.length} de folga${abs.length?' · '+abs.length+' ausente'+(abs.length>1?'s':''):''} · ${on.length} em serviço</p></div><button id="dx" aria-label="Fechar">×</button></div>
   <div class="db">
-   <h3>Em serviço</h3>
+   ${abs.length?`<h3>Faltas e ausências</h3><ul class="list">${abs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span><span class="tag ab">${esc(absLabel(s.abs))}</span>${isAdm?` <button class="sm ghost" data-rab="${esc(s.abs.id)}">Remover</button>`:''}</span></li>`).join('')}</ul>`:''}
+   <h3${abs.length?' style="margin-top:14px"':''}>Em serviço</h3>
    ${isAdm&&on.length?'<p class="note" style="margin:0 0 4px">Toque no nome para lançar falta, atestado, férias, licença ou banco de horas.</p>':''}
    ${Object.keys(bySec).sort().map(k=>`<p style="margin:6px 0 0"><b style="font-size:14px">${esc(k)}:</b> ${isAdm?bySec[k].map(p=>`<button type="button" class="sm chip" data-pick="${esc(p.id)}">${esc(short(p.nome))}</button>`).join(' '):`<span class="note">${bySec[k].map(p=>esc(short(p.nome))).join(', ')}</span>`}</p>`).join('')||'<p class="note">Ninguém em serviço.</p>'}
    <h3 style="margin-top:14px">De folga</h3>
    <ul class="list">${offs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span>${tag(s)}${s.exc&&isAdm?` <button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</span></li>`).join('')||'<li class="note">Ninguém de folga.</li>'}</ul>
    ${trocas.length?`<h3 style="margin-top:14px">Trabalha por troca</h3><ul class="list">${trocas.map(([p,s])=>`<li><span>${esc(p.nome)}${s.motivo?` <span class="note">${esc(s.motivo)}</span>`:''}</span>${isAdm?`<button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</li>`).join('')}</ul>`:''}
-   ${abs.length?`<h3 style="margin-top:14px">Ausentes</h3><ul class="list">${abs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span><span class="tag ab">${esc(absLabel(s.abs))}</span>${isAdm?` <button class="sm ghost" data-rab="${esc(s.abs.id)}">Remover</button>`:''}</span></li>`).join('')}</ul>`:''}
    ${isAdm?`<h3 style="margin-top:18px" id="xh">Lançar falta, ausência ou troca</h3>
    <form id="xf" class="form" style="margin-top:8px">
     <label class="full">Funcionário${selFunc('xp',st.func||'')}</label>
@@ -281,7 +281,7 @@ function vRel(){
    <p>${esc(one.p.nome)} · ${esc(one.p.setor)} · turno ${esc(String(one.p.turno).toLowerCase())} · folga fixa: ${esc(fullDays(one.p.folgas))}</p>
    <div class="box"><div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Tipo</th></tr></thead><tbody>${one.ds.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>${s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+esc(s.motivo):''):'Folga fixa'}${holName(d)?' · feriado: '+esc(holName(d)):''}</td></tr>`).join('')}${one.tr.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>Trabalha por troca${s.motivo?' · '+esc(s.motivo):''}</td></tr>`).join('')}${one.abd.map(([d,a])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td><span class="tag ab">${esc(absLabel(a))}</span></td></tr>`).join('')}</tbody></table></div></div>`
   :`<div class="kpis"><div class="kpi a"><b>${R.rows.length}</b><span>funcionários</span></div><div class="kpi"><b>${R.rows.reduce((a,r)=>a+r.ds.length,0)}</b><span>folgas no mês</span></div></div>
-   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Setor</th><th>Turno</th><th>Datas de folga</th><th>Total</th><th>Ausências</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.p.nome)}</td><td>${esc(r.p.setor)}</td><td>${esc(r.p.turno)}</td><td>${r.ds.map(([d])=>dm(d)).join(', ')}</td><td>${r.ds.length}</td><td>${isAdm?esc(r.abTxt):(r.abd.length?r.abd.length+' dia(s)':'')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ninguém com esses filtros.</td></tr>'}</tbody></table></div></div>`}
+   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Setor</th><th>Turno</th><th>Datas de folga</th><th>Total</th><th>Ausências</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.p.nome)}</td><td>${esc(r.p.setor)}</td><td>${esc(r.p.turno)}</td><td>${r.ds.map(([d])=>dm(d)).join(', ')}</td><td>${r.ds.length}</td><td>${esc(r.abTxt)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ninguém com esses filtros.</td></tr>'}</tbody></table></div></div>`}
   <p class="note">${DOMNOTE}</p>`;
 }
 let dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
@@ -310,12 +310,12 @@ function relPDF(){
 }
 function relCSV(){
   const R=report(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const lines=[["Funcionário","Setor","Turno","Folga fixa","Datas de folga","Total","Domingos","Ausências"].map(q).join(';'),...R.rows.map(r=>[r.p.nome,r.p.setor,r.p.turno,fullDays(r.p.folgas),r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.dom,isAdm?r.abTxt:r.abd.length].map(q).join(';')),'',q(DOMNOTE)];
+  const lines=[["Funcionário","Setor","Turno","Folga fixa","Datas de folga","Total","Domingos","Ausências"].map(q).join(';'),...R.rows.map(r=>[r.p.nome,r.p.setor,r.p.turno,fullDays(r.p.folgas),r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.dom,r.abTxt].map(q).join(';')),'',q(DOMNOTE)];
   save(`folgas_${R.ym}.csv`,'﻿'+lines.join('\r\n'));
 }
 function relTXT(){
   const R=report();
-  const t=R.title+'\n\n'+R.rows.map(r=>`${r.p.nome} (${r.p.setor}, ${r.p.turno}): ${r.ds.map(([d])=>dm(d)).join(', ')} · total ${r.ds.length}${r.abd.length?' · ausências: '+(isAdm?r.abTxt:r.abd.length+' dia(s)'):''}`).join('\n')+'\n\n'+DOMNOTE;
+  const t=R.title+'\n\n'+R.rows.map(r=>`${r.p.nome} (${r.p.setor}, ${r.p.turno}): ${r.ds.map(([d])=>dm(d)).join(', ')} · total ${r.ds.length}${r.abd.length?' · ausências: '+(r.abTxt):''}`).join('\n')+'\n\n'+DOMNOTE;
   navigator.clipboard.writeText(t).then(()=>$('rmsg').textContent='Texto copiado.',()=>$('rmsg').textContent='Não foi possível copiar.');
 }
 function vEq(){
@@ -354,7 +354,7 @@ function vAus(){
   const ym=st.ames||st.mes,[y,m]=ym.split('-').map(Number),ini=`${ym}-01`,fim=ymd(new Date(y,m,0));
   const list=Object.values(A).filter(a=>a.inicio<=fim&&(a.fim||a.inicio)>=ini).sort((a,b)=>a.inicio.localeCompare(b.inicio));
   const nd=a=>Math.round((pd(a.fim||a.inicio)-pd(a.inicio))/864e5)+1;
-  return `<h2>Ausências</h2><p class="note">Falta, atestado, férias, licença ou banco de horas. Nos dias marcados, a pessoa aparece como ausente no calendário e nos relatórios. Só você vê as ausências; a equipe não tem acesso a elas.</p>
+  return `<h2>Ausências</h2><p class="note">Falta, atestado, férias, licença ou banco de horas. Nos dias marcados, a pessoa aparece como ausente no calendário e nos relatórios. A gerência e a equipe veem o tipo (por exemplo, Falta) no calendário e nos relatórios, mas só você lança e remove. Evite escrever informações pessoais na observação.</p>
   <div class="box" style="margin:12px 0"><h3>Lançar ausência</h3>
    <form id="af" class="form" style="margin-top:8px">
     <label class="full">Funcionário${selFunc('ap','')}</label>
@@ -463,7 +463,7 @@ async function importSeed(){
     $('login').hidden=!(u||admDevice);
     $('status').textContent=isAdm?'Administradora: Patrocina de Azevedo':u?'Usuário sem permissão de edição':'Modo consulta';
     if(unAus){unAus();unAus=null}for(const k of Object.keys(A))delete A[k];
-    if(isAdm)unAus=db.collection('aus').onSnapshot(s=>{for(const k of Object.keys(A))delete A[k];s.docs.forEach(d=>A[d.id]={id:d.id,...d.data()});later()},()=>{});
+    unAus=db.collection('aus').onSnapshot(s=>{for(const k of Object.keys(A))delete A[k];s.docs.forEach(d=>A[d.id]={id:d.id,...d.data()});later()},()=>{});
     render();
   });
   const sub=(col,map,flag)=>db.collection(col).onSnapshot(s=>{
