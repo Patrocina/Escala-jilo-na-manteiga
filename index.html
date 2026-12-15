@@ -120,7 +120,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
     <a href="#relatorio" data-v="relatorio">Relatório do mês</a>
     <a href="#equipe" data-v="equipe" class="adm" hidden>Equipe</a>
     <a href="#domingos" data-v="domingos" class="adm" hidden>Domingos</a>
-    <a href="#ausencias" data-v="ausencias" class="adm" hidden>Ausências</a>
+    <a href="#ausencias" data-v="ausencias" class="adm" hidden>Ocorrências</a>
   </nav>
 </header>
 <main class="band" id="main"><p class="empty">Carregando a escala…</p></main>
@@ -170,7 +170,7 @@ const people=()=>Object.values(F).sort((a,b)=>String(a.nome).localeCompare(b.nom
 const setores=()=>[...new Set(Object.values(F).map(p=>p.setor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
 // regra do dia
 function absOf(p,d){const k=ymd(d);return Object.values(A).find(a=>a.func===p.id&&a.inicio<=k&&k<=(a.fim||a.inicio))}
-const absLabel=a=>AUS[a.tipo]||'Ausente';
+const absLabel=a=>AUS[a.tipo]||'Ocorrência';
 function status(p,d){
   const w=wd(d),ab=absOf(p,d);
   if(ab)return{off:false,why:'',closed:false,abs:ab,exc:null,motivo:''};let off=(p.folgas||[]).includes(DN[w]),why=off?'fixa':'';
@@ -225,7 +225,7 @@ function vCal(){
     const out=d.getMonth()!==m-1,h=holName(d);
     if(one){const s=status(one,d);return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${s.abs?'abs1':s.off?(wd(d)===6?'dom1':'off1'):''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b></span>${h?`<span class="hl">${esc(h)}</span>`:''}<span class="big">${s.abs?esc(absLabel(s.abs)):s.off?'Folga':s.closed?'Fechado':''}</span>${s.why==='exceção'||s.why==='troca'?`<span class="x">${s.why==='troca'?'Trabalha (troca)':'Folga extra'}</span>`:''}</button>`}
     const offs=ps.filter(p=>status(p,d).off),xs=offs.filter(p=>status(p,d).exc).length,abn=ps.filter(p=>absOf(p,d)).length;
-    return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b>${offs.length?`<span class="cnt">${offs.length} folga${offs.length>1?'s':''}</span>`:''}</span>${h?`<span class="hl">${esc(h)}</span>`:''}${offs.slice(0,3).map(p=>`<span class="nm">${esc(short(p.nome))}</span>`).join('')}${offs.length>3?`<span class="nm">+${offs.length-3}</span>`:''}${ps.map(p=>[p,absOf(p,d)]).filter(([,a])=>a).slice(0,2).map(([p,a])=>`<span class="ab">${esc(absLabel(a))}: ${esc(short(p.nome))}</span>`).join('')}${abn>2?`<span class="ab">+${abn-2} ausente${abn-2>1?'s':''}</span>`:''}${xs?`<span class="x">${xs} lançamento${xs>1?'s':''}</span>`:''}</button>`}).join('')}
+    return `<button class="day ${out?'out':''} ${ymd(d)===ymd(today)?'today':''} ${h?'hol':''}" data-d="${ymd(d)}"><span class="n"><b>${d.getDate()}</b>${offs.length?`<span class="cnt">${offs.length} folga${offs.length>1?'s':''}</span>`:''}</span>${h?`<span class="hl">${esc(h)}</span>`:''}${offs.slice(0,3).map(p=>`<span class="nm">${esc(short(p.nome))}</span>`).join('')}${offs.length>3?`<span class="nm">+${offs.length-3}</span>`:''}${ps.map(p=>[p,absOf(p,d)]).filter(([,a])=>a).slice(0,2).map(([p,a])=>`<span class="ab">${esc(absLabel(a))}: ${esc(short(p.nome))}</span>`).join('')}${abn>2?`<span class="ab">+${abn-2} ocorrência${abn-2>1?'s':''}</span>`:''}${xs?`<span class="x">${xs} lançamento${xs>1?'s':''}</span>`:''}</button>`}).join('')}
   </div>
   <p class="note">Toque em um dia para ver quem folga${isAdm?' e lançar falta, atestado, férias, licença, banco de horas, troca ou folga extra':''}. ${DOMNOTE}</p>`;
 }
@@ -235,19 +235,19 @@ function dayDlg(ds){
   const trocas=ps.map(p=>[p,status(p,d)]).filter(([,s])=>s.why==='troca');
   const bySec={};on.forEach(([p])=>(bySec[p.setor]=bySec[p.setor]||[]).push(p));
   const tag=s=>s.why==='domingo'?'<span class="tag dom">domingo</span>':s.why==='exceção'?'<span class="tag exc">folga extra</span>':'<span class="tag off">fixa</span>';
-  $('dlg').innerHTML=`<div class="dh"><div><h2>${DL[wd(d)]}, ${dm(d)}/${d.getFullYear()}</h2><p>${h?esc(h)+' · ':''}${offs.length} de folga${abs.length?' · '+abs.length+' ausente'+(abs.length>1?'s':''):''} · ${on.length} em serviço</p></div><button id="dx" aria-label="Fechar">×</button></div>
+  $('dlg').innerHTML=`<div class="dh"><div><h2>${DL[wd(d)]}, ${dm(d)}/${d.getFullYear()}</h2><p>${h?esc(h)+' · ':''}${offs.length} de folga${abs.length?' · '+abs.length+' ocorrência'+(abs.length>1?'s':''):''} · ${on.length} em serviço</p></div><button id="dx" aria-label="Fechar">×</button></div>
   <div class="db">
-   ${abs.length?`<h3>Faltas e ausências</h3><ul class="list">${abs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span><span class="tag ab">${esc(absLabel(s.abs))}</span>${isAdm?` <button class="sm ghost" data-rab="${esc(s.abs.id)}">Remover</button>`:''}</span></li>`).join('')}</ul>`:''}
+   ${abs.length?`<h3>Ocorrências</h3><ul class="list">${abs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span><span class="tag ab">${esc(absLabel(s.abs))}</span>${isAdm?` <button class="sm ghost" data-rab="${esc(s.abs.id)}">Remover</button>`:''}</span></li>`).join('')}</ul>`:''}
    <h3${abs.length?' style="margin-top:14px"':''}>Em serviço</h3>
    ${isAdm&&on.length?'<p class="note" style="margin:0 0 4px">Toque no nome para lançar falta, atestado, férias, licença ou banco de horas.</p>':''}
    ${Object.keys(bySec).sort().map(k=>`<p style="margin:6px 0 0"><b style="font-size:14px">${esc(k)}:</b> ${isAdm?bySec[k].map(p=>`<button type="button" class="sm chip" data-pick="${esc(p.id)}">${esc(short(p.nome))}</button>`).join(' '):`<span class="note">${bySec[k].map(p=>esc(short(p.nome))).join(', ')}</span>`}</p>`).join('')||'<p class="note">Ninguém em serviço.</p>'}
    <h3 style="margin-top:14px">De folga</h3>
    <ul class="list">${offs.map(([p,s])=>`<li><span>${esc(p.nome)} <span class="note">${esc(p.setor)}</span></span><span>${tag(s)}${s.exc&&isAdm?` <button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</span></li>`).join('')||'<li class="note">Ninguém de folga.</li>'}</ul>
    ${trocas.length?`<h3 style="margin-top:14px">Trabalha por troca</h3><ul class="list">${trocas.map(([p,s])=>`<li><span>${esc(p.nome)}${s.motivo?` <span class="note">${esc(s.motivo)}</span>`:''}</span>${isAdm?`<button class="sm ghost" data-rx="${esc(s.exc)}">Remover</button>`:''}</li>`).join('')}</ul>`:''}
-   ${isAdm?`<h3 style="margin-top:18px" id="xh">Lançar falta, ausência ou troca</h3>
+   ${isAdm?`<h3 style="margin-top:18px" id="xh">Lançar falta, atestado, férias ou troca</h3>
    <form id="xf" class="form" style="margin-top:8px">
     <label class="full">Funcionário${selFunc('xp',st.func||'')}</label>
-    <label>Tipo<select id="xt"><optgroup label="Ausência">${Object.entries(AUS).map(([k,v])=>`<option value="aus:${k}">${v}</option>`).join('')}</optgroup><optgroup label="Escala"><option value="folga">Folga extra neste dia</option><option value="trabalho">Trabalha neste dia (troca)</option></optgroup></select></label>
+    <label>Tipo<select id="xt"><optgroup label="Ocorrência">${Object.entries(AUS).map(([k,v])=>`<option value="aus:${k}">${v}</option>`).join('')}</optgroup><optgroup label="Escala"><option value="folga">Folga extra neste dia</option><option value="trabalho">Trabalha neste dia (troca)</option></optgroup></select></label>
     <label id="xal">Até o dia<input id="xa" type="date" value="${ds}" min="${ds}"></label>
     <label class="full">Observação (opcional)<input id="xm" maxlength="80" placeholder="Ex.: atestado de 2 dias, troca com a Josiane"></label>
     <div class="full"><button class="pri" type="submit">Salvar lançamento</button> <span class="note" id="xmsg"></span></div>
@@ -277,11 +277,11 @@ function vRel(){
   return `<div class="bar"><label>Mês<input type="month" id="rm" value="${esc(R.ym)}"></label><label>Funcionário${selFunc('rf',st.rfunc,'Todos')}</label>${st.rfunc?'':`<label>Setor${selSetor('rs',st.rsetor)}</label>`}</div>
   <div class="bar"><button class="pri" id="bpdf">Baixar PDF</button><button id="bcsv">Baixar planilha</button><button id="bcp">Copiar texto</button><span class="note" id="rmsg"></span></div>
   <h2>${esc(R.title)}</h2>
-  ${one?`<div class="kpis"><div class="kpi a"><b>${one.ds.length}</b><span>folgas no mês</span></div><div class="kpi"><b>${one.dom}</b><span>domingos de folga</span></div><div class="kpi"><b>${one.ex}</b><span>lançamentos (trocas e extras)</span></div><div class="kpi"><b>${one.abd.length}</b><span>dias de ausência</span></div></div>${one.abTxt?`<p class="note" style="margin-top:-4px">${esc(one.abTxt)}</p>`:''}
+  ${one?`<div class="kpis"><div class="kpi a"><b>${one.ds.length}</b><span>folgas no mês</span></div><div class="kpi"><b>${one.dom}</b><span>domingos de folga</span></div><div class="kpi"><b>${one.ex}</b><span>lançamentos (trocas e extras)</span></div><div class="kpi"><b>${one.abd.length}</b><span>dias de ocorrência</span></div></div>${one.abTxt?`<p class="note" style="margin-top:-4px">${esc(one.abTxt)}</p>`:''}
    <p>${esc(one.p.nome)} · ${esc(one.p.setor)} · turno ${esc(String(one.p.turno).toLowerCase())} · folga fixa: ${esc(fullDays(one.p.folgas))}</p>
    <div class="box"><div class="scroll"><table><thead><tr><th>Data</th><th>Dia</th><th>Tipo</th></tr></thead><tbody>${one.ds.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>${s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+esc(s.motivo):''):'Folga fixa'}${holName(d)?' · feriado: '+esc(holName(d)):''}</td></tr>`).join('')}${one.tr.map(([d,s])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td>Trabalha por troca${s.motivo?' · '+esc(s.motivo):''}</td></tr>`).join('')}${one.abd.map(([d,a])=>`<tr><td>${dm(d)}/${d.getFullYear()}</td><td>${DL[wd(d)]}</td><td><span class="tag ab">${esc(absLabel(a))}</span></td></tr>`).join('')}</tbody></table></div></div>`
   :`<div class="kpis"><div class="kpi a"><b>${R.rows.length}</b><span>funcionários</span></div><div class="kpi"><b>${R.rows.reduce((a,r)=>a+r.ds.length,0)}</b><span>folgas no mês</span></div></div>
-   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Setor</th><th>Turno</th><th>Datas de folga</th><th>Total</th><th>Ausências</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.p.nome)}</td><td>${esc(r.p.setor)}</td><td>${esc(r.p.turno)}</td><td>${r.ds.map(([d])=>dm(d)).join(', ')}</td><td>${r.ds.length}</td><td>${esc(r.abTxt)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ninguém com esses filtros.</td></tr>'}</tbody></table></div></div>`}
+   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Setor</th><th>Turno</th><th>Datas de folga</th><th>Total</th><th>Ocorrências</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.p.nome)}</td><td>${esc(r.p.setor)}</td><td>${esc(r.p.turno)}</td><td>${r.ds.map(([d])=>dm(d)).join(', ')}</td><td>${r.ds.length}</td><td>${esc(r.abTxt)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Ninguém com esses filtros.</td></tr>'}</tbody></table></div></div>`}
   <p class="note">${DOMNOTE}</p>`;
 }
 let dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.csv')?'text/csv;charset=utf-8':'application/octet-stream'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};
@@ -297,10 +297,10 @@ function relPDF(){
   doc.setFillColor(17,17,17);doc.rect(0,0,W,22,'F');doc.setFillColor(255,194,14);doc.rect(0,22,W,1.5,'F');doc.setTextColor(255,122,0);doc.setFontSize(9);doc.text('JILÓ NA MANTEIGA · ESCALA 5x2',12,8);doc.setTextColor(255);doc.setFontSize(15);doc.text(R.title,12,16);
   doc.setTextColor(30);doc.setFontSize(10);let yy=30;
   if(one){
-    [[`Funcionário: ${one.p.nome}`],[`Setor: ${one.p.setor}   ·   Turno: ${one.p.turno}`],[`Folga fixa: ${fullDays(one.p.folgas)}`],[`Total de folgas no mês: ${one.ds.length}   ·   Domingos: ${one.dom}`],[`Ausências: ${one.abTxt||'nenhuma'}`]].forEach(([t])=>{doc.text(t,12,yy);yy+=6});
-    doc.autoTable({startY:yy+2,head:[["Data","Dia","Tipo"]],body:[...one.ds.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],(s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+s.motivo:''):'Folga fixa')+(holName(d)?' · feriado':'')]),...one.tr.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],'Trabalha por troca'+(s.motivo?' · '+s.motivo:'')]),...one.abd.map(([d,a])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],AUS[a.tipo]||'Ausente'])],headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:10},margin:{left:12,right:12}});
+    [[`Funcionário: ${one.p.nome}`],[`Setor: ${one.p.setor}   ·   Turno: ${one.p.turno}`],[`Folga fixa: ${fullDays(one.p.folgas)}`],[`Total de folgas no mês: ${one.ds.length}   ·   Domingos: ${one.dom}`],[`Ocorrências: ${one.abTxt||'nenhuma'}`]].forEach(([t])=>{doc.text(t,12,yy);yy+=6});
+    doc.autoTable({startY:yy+2,head:[["Data","Dia","Tipo"]],body:[...one.ds.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],(s.why==='domingo'?'Folga no domingo (revezamento)':s.why==='exceção'?'Folga extra'+(s.motivo?' · '+s.motivo:''):'Folga fixa')+(holName(d)?' · feriado':'')]),...one.tr.map(([d,s])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],'Trabalha por troca'+(s.motivo?' · '+s.motivo:'')]),...one.abd.map(([d,a])=>[`${dm(d)}/${d.getFullYear()}`,DL[wd(d)],AUS[a.tipo]||'Ocorrência'])],headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:10},margin:{left:12,right:12}});
   }else{
-    doc.autoTable({startY:yy,head:[["Nº","Funcionário","Setor","Turno","Datas de folga","Total","Ausências"]],body:R.rows.map((r,i)=>[i+1,r.p.nome,r.p.setor,r.p.turno,r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.abTxt]),headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:8.5},columnStyles:{4:{cellWidth:95}},margin:{left:10,right:10}});
+    doc.autoTable({startY:yy,head:[["Nº","Funcionário","Setor","Turno","Datas de folga","Total","Ocorrências"]],body:R.rows.map((r,i)=>[i+1,r.p.nome,r.p.setor,r.p.turno,r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.abTxt]),headStyles:{fillColor:[17,17,17],textColor:[255,194,14]},styles:{fontSize:8.5},columnStyles:{4:{cellWidth:95}},margin:{left:10,right:10}});
   }
   let fy=doc.lastAutoTable.finalY+8;const H=doc.internal.pageSize.getHeight();if(fy>H-30){doc.addPage();fy=20}
   doc.setFontSize(9);doc.text(DOMNOTE,12,fy);doc.text('Esta escala poderá sofrer alterações a qualquer momento.',12,fy+5);
@@ -310,12 +310,12 @@ function relPDF(){
 }
 function relCSV(){
   const R=report(),q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const lines=[["Funcionário","Setor","Turno","Folga fixa","Datas de folga","Total","Domingos","Ausências"].map(q).join(';'),...R.rows.map(r=>[r.p.nome,r.p.setor,r.p.turno,fullDays(r.p.folgas),r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.dom,r.abTxt].map(q).join(';')),'',q(DOMNOTE)];
+  const lines=[["Funcionário","Setor","Turno","Folga fixa","Datas de folga","Total","Domingos","Ocorrências"].map(q).join(';'),...R.rows.map(r=>[r.p.nome,r.p.setor,r.p.turno,fullDays(r.p.folgas),r.ds.map(([d])=>dm(d)).join(', '),r.ds.length,r.dom,r.abTxt].map(q).join(';')),'',q(DOMNOTE)];
   save(`folgas_${R.ym}.csv`,'﻿'+lines.join('\r\n'));
 }
 function relTXT(){
   const R=report();
-  const t=R.title+'\n\n'+R.rows.map(r=>`${r.p.nome} (${r.p.setor}, ${r.p.turno}): ${r.ds.map(([d])=>dm(d)).join(', ')} · total ${r.ds.length}${r.abd.length?' · ausências: '+(r.abTxt):''}`).join('\n')+'\n\n'+DOMNOTE;
+  const t=R.title+'\n\n'+R.rows.map(r=>`${r.p.nome} (${r.p.setor}, ${r.p.turno}): ${r.ds.map(([d])=>dm(d)).join(', ')} · total ${r.ds.length}${r.abd.length?' · ocorrências: '+(r.abTxt):''}`).join('\n')+'\n\n'+DOMNOTE;
   navigator.clipboard.writeText(t).then(()=>$('rmsg').textContent='Texto copiado.',()=>$('rmsg').textContent='Não foi possível copiar.');
 }
 function vEq(){
@@ -354,19 +354,19 @@ function vAus(){
   const ym=st.ames||st.mes,[y,m]=ym.split('-').map(Number),ini=`${ym}-01`,fim=ymd(new Date(y,m,0));
   const list=Object.values(A).filter(a=>a.inicio<=fim&&(a.fim||a.inicio)>=ini).sort((a,b)=>a.inicio.localeCompare(b.inicio));
   const nd=a=>Math.round((pd(a.fim||a.inicio)-pd(a.inicio))/864e5)+1;
-  return `<h2>Ausências</h2><p class="note">Falta, atestado, férias, licença ou banco de horas. Nos dias marcados, a pessoa aparece como ausente no calendário e nos relatórios. A gerência e a equipe veem o tipo (por exemplo, Falta) no calendário e nos relatórios, mas só você lança e remove. Evite escrever informações pessoais na observação.</p>
-  <div class="box" style="margin:12px 0"><h3>Lançar ausência</h3>
+  return `<h2>Ocorrências</h2><p class="note">Falta, atestado, férias, licença ou banco de horas. Nos dias marcados, a ocorrência aparece no calendário e nos relatórios. A gerência e a equipe veem o tipo (por exemplo, Falta) no calendário e nos relatórios, mas só você lança e remove. Evite escrever informações pessoais na observação.</p>
+  <div class="box" style="margin:12px 0"><h3>Lançar ocorrência</h3>
    <form id="af" class="form" style="margin-top:8px">
     <label class="full">Funcionário${selFunc('ap','')}</label>
     <label>Tipo<select id="at">${Object.entries(AUS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
     <label>Observação (opcional)<input id="ao" maxlength="80" placeholder="Ex.: CID não informado"></label>
     <label>De<input type="date" id="ai" required value="${ymd(today)}"></label>
     <label>Até<input type="date" id="aa" required value="${ymd(today)}"></label>
-    <div class="full"><button class="pri" type="submit">Salvar ausência</button> <span class="note" id="amsg"></span></div>
+    <div class="full"><button class="pri" type="submit">Salvar ocorrência</button> <span class="note" id="amsg"></span></div>
    </form></div>
   <div class="bar"><label>Mês<input type="month" id="am" value="${esc(ym)}"></label></div>
   <div class="box"><div class="scroll"><table><thead><tr><th>Funcionário</th><th>Tipo</th><th>Período</th><th>Dias</th><th>Observação</th><th></th></tr></thead><tbody>
-  ${list.map(a=>`<tr><td>${esc(F[a.func]?.nome||'Funcionário removido')}</td><td><span class="tag ab">${esc(AUS[a.tipo]||a.tipo)}</span></td><td>${dm(pd(a.inicio))} a ${dm(pd(a.fim||a.inicio))}</td><td>${nd(a)}</td><td>${esc(a.obs||'')}</td><td><button class="sm ghost" data-ad="${esc(a.id)}">Remover</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma ausência neste mês.</td></tr>'}
+  ${list.map(a=>`<tr><td>${esc(F[a.func]?.nome||'Funcionário removido')}</td><td><span class="tag ab">${esc(AUS[a.tipo]||a.tipo)}</span></td><td>${dm(pd(a.inicio))} a ${dm(pd(a.fim||a.inicio))}</td><td>${nd(a)}</td><td>${esc(a.obs||'')}</td><td><button class="sm ghost" data-ad="${esc(a.id)}">Remover</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma ocorrência neste mês.</td></tr>'}
   </tbody></table></div></div>`;
 }
 const views={calendario:vCal,relatorio:vRel,equipe:vEq,domingos:vDom,ausencias:vAus};const admOnly=new Set(['equipe','domingos','ausencias']);
@@ -391,7 +391,7 @@ M.addEventListener('click',async e=>{
   else if(b.id==='mh'){st.mes=`${today.getFullYear()}-${pad(today.getMonth()+1)}`;render()}
   else if(b.dataset.d)dayDlg(b.dataset.d);
   else if(b.dataset.gs!==undefined){st.grp=b.dataset.gs;render()}
-  else if(b.dataset.ad){const a=A[b.dataset.ad];confirmDlg(`Remover a ausência de ${F[a?.func]?.nome||''}?`,()=>put('aus',b.dataset.ad,null))}
+  else if(b.dataset.ad){const a=A[b.dataset.ad];confirmDlg(`Remover a ocorrência de ${F[a?.func]?.nome||''}?`,()=>put('aus',b.dataset.ad,null))}
   else if(b.id==='seed'){b.disabled=true;await importSeed()}
   else if(b.id==='bpdf')relPDF();else if(b.id==='bcsv')relCSV();else if(b.id==='bcp')relTXT();
   else if(b.dataset.dk){const id=b.closest('tr').dataset.id,p=F[id],f=new Set(p.folgas||[]);f.has(b.dataset.dk)?f.delete(b.dataset.dk):f.add(b.dataset.dk);await put('func',id,{...p,folgas:DN.filter(d=>f.has(d))})}
