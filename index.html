@@ -467,6 +467,16 @@ async function semPastel(){
   if(gp&&(gp.membros||[]).every(m=>m.func===id))ok=(await put('dom',gp.id,null,true))&&ok;
   if(ok){try{localStorage.setItem('jiloSemPastel','1')}catch(e){}}
 }
+// Josué é do Estoque/Frigorífico (não existe setor "Estoque" separado). Roda uma vez, com a administradora conectada.
+let estOk=false;
+async function semEstoque(){
+  if(estOk||!isAdm||!got.f||!got.g)return;estOk=true;
+  try{if(localStorage.getItem('jiloSemEstoque')==='1')return}catch(e){}
+  let ok=true;
+  for(const p of Object.values(F))if(p.setor==='Estoque')ok=(await put('func',p.id,{...p,setor:'Estoque/Frigorífico'},true))&&ok;
+  const g=G['noite-estoque'];if(g&&g.nome==='Noite · Estoque')ok=(await put('dom',g.id,{...g,nome:'Noite · Estoque/Frigorífico'},true))&&ok;
+  if(ok){try{localStorage.setItem('jiloSemEstoque','1')}catch(e){}}
+}
 async function importSeed(){
   try{const S=await (await fetch('seed.json')).json();let n=0;
     for(const col of ['func','dom']){for(const [id,d] of Object.entries(S[col]||{})){await db.collection(col).doc(id).set(d);n++}}
@@ -496,7 +506,7 @@ async function importSeed(){
       later();
     },err=>{clearTimeout(timer);$('status').textContent='Não foi possível carregar os dados.'});
   sub('func',F,'f');sub('exc',E,'e');sub('dom',G,'g');
-  setInterval(()=>{intercalados();semPastel()},3000);
+  setInterval(()=>{intercalados();semPastel();semEstoque()},3000);
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
