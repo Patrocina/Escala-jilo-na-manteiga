@@ -446,14 +446,14 @@ function loginDlg(){
 }
 $('login').onclick=loginDlg;
 // Intercalados: atendentes com carga horária diferente ficam num setor próprio.
-// Roda uma vez, quando a administradora está conectada; só move quem ainda está em "Atendentes".
-const INTERCALADOS=['matheus-conceicao-da-silva','damiao-ribeiro-da-silva','ducival-da-silva-costa','pedro-samuel-rodrigues-araujo','saliel-rodrigues-araujo'];
+// Roda uma vez, quando a administradora está conectada; só move quem ainda está em "Atendentes" ou "Atendentes/Passadores".
+const INTERCALADOS=['matheus-conceicao-da-silva','damiao-ribeiro-da-silva','ducival-da-silva-costa','pedro-samuel-rodrigues-araujo','saliel-rodrigues-araujo','cleison-moreira-dos-santos'];
 let interOk=false;
 async function intercalados(){
   if(interOk||!isAdm||!got.f)return;interOk=true;
-  try{if(localStorage.getItem('jiloIntercalados')==='1')return}catch(e){}
-  let ok=true;for(const id of INTERCALADOS){const p=F[id];if(p&&p.setor==='Atendentes')ok=(await put('func',id,{...p,setor:'Intercalados'},true))&&ok}
-  if(ok){try{localStorage.setItem('jiloIntercalados','1')}catch(e){}}
+  try{if(localStorage.getItem('jiloIntercalados2')==='1')return}catch(e){}
+  let ok=true;for(const id of INTERCALADOS){const p=F[id];if(p&&/^Atendentes(\/Passadores)?$/.test(p.setor))ok=(await put('func',id,{...p,setor:'Intercalados'},true))&&ok}
+  if(ok){try{localStorage.setItem('jiloIntercalados2','1')}catch(e){}}
 }
 async function importSeed(){
   try{const S=await (await fetch('seed.json')).json();let n=0;
