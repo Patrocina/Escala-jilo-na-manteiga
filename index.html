@@ -445,6 +445,16 @@ function loginDlg(){
     try{await auth.sendPasswordResetEmail(em);$('lmsg').textContent='Enviamos um link para trocar a senha.'}catch(err){$('lmsg').textContent='Não foi possível enviar.'}};
 }
 $('login').onclick=loginDlg;
+// Intercalados: atendentes com carga horária diferente ficam num setor próprio.
+// Roda uma vez, quando a administradora está conectada; só move quem ainda está em "Atendentes".
+const INTERCALADOS=['matheus-conceicao-da-silva','damiao-ribeiro-da-silva','ducival-da-silva-costa','pedro-samuel-rodrigues-araujo','saliel-rodrigues-araujo'];
+let interOk=false;
+async function intercalados(){
+  if(interOk||!isAdm||!got.f)return;interOk=true;
+  try{if(localStorage.getItem('jiloIntercalados')==='1')return}catch(e){}
+  let ok=true;for(const id of INTERCALADOS){const p=F[id];if(p&&p.setor==='Atendentes')ok=(await put('func',id,{...p,setor:'Intercalados'},true))&&ok}
+  if(ok){try{localStorage.setItem('jiloIntercalados','1')}catch(e){}}
+}
 async function importSeed(){
   try{const S=await (await fetch('seed.json')).json();let n=0;
     for(const col of ['func','dom']){for(const [id,d] of Object.entries(S[col]||{})){await db.collection(col).doc(id).set(d);n++}}
@@ -474,6 +484,7 @@ async function importSeed(){
       later();
     },err=>{clearTimeout(timer);$('status').textContent='Não foi possível carregar os dados.'});
   sub('func',F,'f');sub('exc',E,'e');sub('dom',G,'g');
+  setInterval(intercalados,3000);
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
