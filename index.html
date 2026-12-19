@@ -455,6 +455,18 @@ async function intercalados(){
   let ok=true;for(const id of INTERCALADOS){const p=F[id];if(p&&(/^Atendentes(\/Passadores)?$/.test(p.setor)||p.setor==='Intercalados')&&(p.setor!=='Intercalados'||p.turno!=='Intercalado'))ok=(await put('func',id,{...p,setor:'Intercalados',turno:'Intercalado'},true))&&ok}
   if(ok){try{localStorage.setItem('jiloIntercalados3','1')}catch(e){}}
 }
+// Francisco Jusciélio é da Cozinha 2º Andar (não existe setor "Pastel"). Roda uma vez, com a administradora conectada.
+let pastelOk=false;
+async function semPastel(){
+  if(pastelOk||!isAdm||!got.f||!got.g)return;pastelOk=true;
+  try{if(localStorage.getItem('jiloSemPastel')==='1')return}catch(e){}
+  const id='francisco-juscielio-alves-bezerra',p=F[id];let ok=true;
+  if(p&&p.setor==='Pastel')ok=(await put('func',id,{...p,setor:'Cozinha 2º Andar'},true))&&ok;
+  const gp=G['dia-pastel'],gc=G['dia-cozinha-2-andar'];
+  if(gc&&!(gc.membros||[]).some(m=>m.func===id))ok=(await put('dom',gc.id,{...gc,membros:[...(gc.membros||[]).map(m=>({...m})),{func:id,troca:'Seg'}]},true))&&ok;
+  if(gp&&(gp.membros||[]).every(m=>m.func===id))ok=(await put('dom',gp.id,null,true))&&ok;
+  if(ok){try{localStorage.setItem('jiloSemPastel','1')}catch(e){}}
+}
 async function importSeed(){
   try{const S=await (await fetch('seed.json')).json();let n=0;
     for(const col of ['func','dom']){for(const [id,d] of Object.entries(S[col]||{})){await db.collection(col).doc(id).set(d);n++}}
@@ -484,7 +496,7 @@ async function importSeed(){
       later();
     },err=>{clearTimeout(timer);$('status').textContent='Não foi possível carregar os dados.'});
   sub('func',F,'f');sub('exc',E,'e');sub('dom',G,'g');
-  setInterval(intercalados,3000);
+  setInterval(()=>{intercalados();semPastel()},3000);
 })();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
